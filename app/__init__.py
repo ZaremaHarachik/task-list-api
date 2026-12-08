@@ -2,9 +2,16 @@ from flask import Flask, app
 from .db import db, migrate
 from .models import task, goal
 import os
+from flask_cors import CORS
 
 def create_app(config=None):
     app = Flask(__name__)
+    CORS(app, origins=[
+        "https://ada-task-list-portfolio.onrender.com",
+        "https://optimisty9910.github.io",
+        "https://task-list-front-end-dcjc.onrender.com",
+        "http://localhost:5173"
+    ])
 
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
     app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('SQLALCHEMY_DATABASE_URI')
